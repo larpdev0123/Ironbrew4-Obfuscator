@@ -1,0 +1,39 @@
+{
+  "name": "ironbrew4",
+  "version": "0.1.0",
+  "description": "JavaScript port of the Ironbrew Luau obfuscator engine",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./bytecode": "./src/bytecode/reader.js",
+    "./ir": "./src/ir/index.js"
+  },
+  "bin": {
+    "ironbrew4": "./bin/ironbrew4.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:unit": "node --test tests/unit.test.js",
+    "test:integration": "node --test tests/integration.test.js",
+    "test:validation": "node --test --test-name-pattern=\"validation\" tests/integration.test.js",
+    "lint": "find src tests bin -name '*.js' -print0 | xargs -0 -n1 node --check"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "luau",
+    "obfuscator",
+    "ironbrew",
+    "bytecode",
+    "vm"
+  ],
+  "license": "SEE LICENSE IN LICENSE"
+}
